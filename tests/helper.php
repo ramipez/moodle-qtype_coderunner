@@ -55,7 +55,9 @@ class qtype_coderunner_test_helper extends question_test_helper {
             'sqrjava', 'sqrphp', 'nameclass', 'printsquares', 'printstr',
             'sqr_user_prototype_child',
             'multilang_echo_stdin',
-            'demows'];
+            'demows',
+            'haskell_double', 'haskell_hello',
+            'hugs_double', 'hugs_hello'];
     }
 
     /**
@@ -1266,6 +1268,106 @@ EOPROG;
         return $coderunner;
     }
 
+
+    /* ============== Haskell / Hugs 98 question support =====================*/
+
+    public function make_coderunner_question_haskell_double() {
+        $template = <<<'EOTEMPLATE'
+{{ STUDENT_ANSWER }}
+
+main :: IO ()
+main = do
+{% for TEST in TESTCASES %}
+    print ({{ TEST.testcode }})
+    {% if not loop.last %}putStrLn "#<ab@17943918#@>#"
+    {% endif %}
+{% endfor %}
+EOTEMPLATE;
+        return $this->make_coderunner_question(
+            'haskell_function',
+            'Haskell double function',
+            'Write a function double :: Int -> Int that doubles its argument.',
+            [
+                ['testcode' => 'double 3',   'expected' => '6'],
+                ['testcode' => 'double 0',   'expected' => '0'],
+                ['testcode' => 'double (-5)', 'expected' => '-10'],
+            ],
+            [
+                'template'            => $template,
+                'iscombinatortemplate' => true,
+                'testsplitterre'      => '|#<ab@17943918#@>#\n|ms',
+                'language'            => 'haskell',
+                'acelang'             => 'haskell',
+                'cputimelimitsecs'    => 15,
+            ]
+        );
+    }
+
+    public function make_coderunner_question_haskell_hello() {
+        return $this->make_coderunner_question(
+            'haskell_program',
+            'Haskell hello world',
+            'Write a Haskell program that prints "Hello, Haskell!"',
+            [
+                ['expected' => "Hello, Haskell!\n"],
+            ],
+            [
+                'template'            => '{{ STUDENT_ANSWER }}',
+                'iscombinatortemplate' => false,
+                'language'            => 'haskell',
+                'acelang'             => 'haskell',
+                'cputimelimitsecs'    => 15,
+            ]
+        );
+    }
+
+    public function make_coderunner_question_hugs_double() {
+        $template = <<<'EOTEMPLATE'
+{{ STUDENT_ANSWER }}
+
+main :: IO ()
+main = do
+{% for TEST in TESTCASES %}
+    print ({{ TEST.testcode }})
+    {% if not loop.last %}putStrLn "#<ab@17943918#@>#"
+    {% endif %}
+{% endfor %}
+EOTEMPLATE;
+        return $this->make_coderunner_question(
+            'hugs_function',
+            'Hugs 98 double function',
+            'Write a function double :: Int -> Int that doubles its argument.',
+            [
+                ['testcode' => 'double 3',   'expected' => '6'],
+                ['testcode' => 'double 0',   'expected' => '0'],
+                ['testcode' => 'double (-5)', 'expected' => '-10'],
+            ],
+            [
+                'template'            => $template,
+                'iscombinatortemplate' => true,
+                'testsplitterre'      => '|#<ab@17943918#@>#\n|ms',
+                'language'            => 'hugs',
+                'acelang'             => 'haskell',
+            ]
+        );
+    }
+
+    public function make_coderunner_question_hugs_hello() {
+        return $this->make_coderunner_question(
+            'hugs_program',
+            'Hugs 98 hello world',
+            'Write a Haskell 98 program that prints "Hello, Hugs!"',
+            [
+                ['expected' => "Hello, Hugs!\n"],
+            ],
+            [
+                'template'            => '{{ STUDENT_ANSWER }}',
+                'iscombinatortemplate' => false,
+                'language'            => 'hugs',
+                'acelang'             => 'haskell',
+            ]
+        );
+    }
 
     /* ============== SUPPORT METHODS ==================== */
 
